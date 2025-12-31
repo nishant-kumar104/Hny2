@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year </title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    html, body {
+        margin:0; padding:0;
+        width:100%; height:100%;
+        overflow:hidden;
+        background: #fffafa; /* Soft white background */
+        font-family: "Poppins", "Segoe UI Emoji", sans-serif;
+    }
+
+    #heart-container {
+        position:absolute;
+        top:0; left:0;
+        width:100%; height:100%;
+        pointer-events:none;
+        z-index: 1; /* Hearts stay in background */
+    }
+
+    .pink-heart, .blue-heart {
+        position:absolute;
+        opacity:0;
+        transition:opacity .5s ease;
+    }
+
+    /* Main wrapper to keep everything centered */
+    #content-wrapper {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        width: 100%;
+    }
+
+    .gif-container {
+        width: 85%; /* Matches the message box width */
+        max-width: 450px;
+        display: block;
+        border-radius: 15px 15px 0 0; /* Rounds top corners for top gif */
+        overflow: hidden;
+    }
+
+    .gif-container img {
+        width: 100%;
+        display: block;
+    }
+
+    #message-box {
+        width: 85%;
+        max-width: 450px;
+        background: #1D6BFF; 
+        color: white;
+        text-align: center;
+        font-size: 1.1rem;
+        padding: 20px;
+        box-sizing: border-box;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        opacity: 0;
+        transition: opacity 2s ease-in-out;
+        border-radius: 0; /* Keeps it flush with GIFs */
+    }
+
+    #gif-bottom {
+        border-radius: 0 0 15px 15px; /* Rounds bottom corners */
+    }
+
+    b { font-weight: 600; }
+</style>
+</head>
+
+<body>
+
+<div id="heart-container"></div>
+
+<div id="content-wrapper">
+    <div class="gif-container" id="gif-top">
+        <img src="https://happynewyeargif.com/mensaje/happy-new-year-my-love-2026-gif.gif" alt="New Year Love">
+    </div>
+
+    <div id="message-box">
+        this year 2025 was full of struggles for me,<br>
+        but ur presence made it the most important and beautiful year of my life .<br>
+        Your presence is so so so special for me ....<br>
+        May god bless me to manifest at least 60 more new years with you ..<br><br>
+        I love you so much  ...<br>
+        <b>Happy new year sweetheart </b>
+    </div>
+
+    <div class="gif-container" id="gif-bottom">
+        <img src="https://happynewyeargif.com/mensaje/happy-new-year-my-love-2026-gif.gif" alt="New Year Love">
+    </div>
+</div>
+
+<script>
+let w = window.innerWidth;
+let h = window.innerHeight;
+let container = document.getElementById("heart-container");
+
+let pinkHeartImg = "https://cdn-icons-png.flaticon.com/512/833/833472.png";
+let blueHeartImg = "https://cdn-icons-png.flaticon.com/512/2107/2107952.png";
+
+// Adjusted heart count for better performance on mobile
+let totalPink = 350; 
+let count = 0;
+
+function startAnimation() {
+    // Fill background with pink hearts
+    let pinkInterval = setInterval(()=>{
+        let img = document.createElement("img");
+        img.src = pinkHeartImg;
+        img.className = "pink-heart";
+        img.style.width = "18px";
+        img.style.left = Math.random() * (w - 20) + "px";
+        img.style.top  = Math.random() * (h - 20) + "px";
+        container.appendChild(img);
+        
+        setTimeout(()=>{ img.style.opacity = 0.5; }, 50);
+        
+        count++;
+        if(count >= totalPink){
+            clearInterval(pinkInterval);
+            drawBorder();
+        }
+    }, 10);
+}
+
+function drawBorder(){
+    let positions = [];
+    let step = 25; // Spacing for border hearts
+    
+    for(let x=0; x<w; x+=step) positions.push([x,0]); // Top
+    for(let y=0; y<h; y+=step) positions.push([w-step,y]); // Right
+    for(let x=w-step; x>=0; x-=step) positions.push([x,h-step]); // Bottom
+    for(let y=h-step; y>=0; y-=step) positions.push([0,y]); // Left
+
+    let i=0;
+    let borderInterval = setInterval(()=>{
+        if(i >= positions.length){
+            clearInterval(borderInterval);
+            showMessage();
+            return;
+        }
+        let pos = positions[i];
+        let img = document.createElement("img");
+        img.src = blueHeartImg;
+        img.className = "blue-heart";
+        img.style.width = "22px";
+        img.style.left = pos[0] + "px";
+        img.style.top  = pos[1] + "px";
+        container.appendChild(img);
+        
+        setTimeout(()=>{ img.style.opacity = 1; }, 30);
+        i++;
+    }, 15);
+}
+
+function showMessage(){
+    document.getElementById("message-box").style.opacity = 1;
+}
+
+// Start everything when page loads
+window.onload = startAnimation;
+
+// Re-calculate size on rotate
+window.onresize = () => { w = window.innerWidth; h = window.innerHeight; };
+</script>
+
+</body>
+</html>
